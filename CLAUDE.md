@@ -143,3 +143,10 @@ Para qualquer tarefa que altere estrutura, fluxo ou componente novo — não par
 2. Quem vai ver, quando e em que contexto?
 3. O que acontece depois — vai para produção? quem mantém?
 4. Existe algo mais importante que deveria ser feito antes disso?
+
+### Fluxo de branches
+Todo desenvolvimento acontece na branch `dev`. A branch `main` é produção (GitHub Pages).
+- Trabalho diário → commitar em `dev`
+- Publicar → `/salvar publicar` (merge dev → main → deploy automático)
+- Nunca commitar direto em `main` sem aviso explícito ao usuário
+- Ao iniciar sessão: verificar em qual branch está (`git branch --show-current`) e avisar se estiver em `main`

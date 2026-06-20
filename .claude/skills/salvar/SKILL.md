@@ -31,15 +31,44 @@ Detectar com `git rev-parse --is-inside-work-tree`. Se falhar:
 
 1. Rodar `git status`. Se não tiver mudanças, responder "Tá tudo sincronizado, sem mudança nova" e parar.
 
-2. Mostrar o `git status` curto pro usuário e perguntar:
+2. Verificar branch atual com `git branch --show-current`.
+   - Se estiver em `main`: avisar antes de continuar:
+     > "Você está na branch main (produção). Normalmente mudanças vão para dev primeiro. Comitar aqui vai a ar direto. Continuar mesmo assim?"
+   - Se estiver em `dev` ou outra branch: prosseguir normalmente.
+
+3. Mostrar o `git status` curto pro usuário e perguntar:
    > "Vou comitar tudo isso. Quer descrever a mudança em uma frase ou usa o resumo automático?"
 
-3. Se o usuário fornecer mensagem, usar. Se não, gerar uma mensagem baseada nos arquivos alterados (1 linha, formato: "Atualiza X" ou "Adiciona Y" ou "Cria proposta pra cliente Z").
+4. Se o usuário fornecer mensagem, usar. Se não, gerar uma mensagem baseada nos arquivos alterados (1 linha, formato: "Atualiza X" ou "Adiciona Y" ou "Cria proposta pra cliente Z").
 
-4. `git add .` → `git commit -m "<mensagem>"` → `git push`.
+5. `git add .` → `git commit -m "<mensagem>"` → `git push`.
 
-5. Confirmar com link do repositório (extrair de `git remote get-url origin`):
-   > "Sincronizado. Ver no GitHub: <URL>"
+6. Confirmar com link do repositório:
+   > "Salvo em dev. Quando quiser publicar em produção: `/salvar publicar`"
+
+### Publicar em produção (`/salvar publicar`)
+
+Quando o usuário disser "publicar", "jogar em produção", "deploiar" ou usar `/salvar publicar`:
+
+1. Verificar que está em `dev` e que não há mudanças pendentes (`git status`).
+   Se houver mudanças não commitadas: salvar primeiro antes de publicar.
+
+2. Mostrar resumo do que vai para produção:
+   ```
+   git log main..dev --oneline
+   ```
+   > "Esses commits vão para produção: [lista]. Confirma?"
+
+3. Após confirmação:
+   ```
+   git checkout main
+   git merge dev --no-ff -m "deploy: merge dev → main"
+   git push origin main
+   git checkout dev
+   ```
+
+4. Confirmar:
+   > "Publicado. GitHub Pages vai atualizar em ~1 min. URL: <URL do site>"
 
 ## Regras
 
