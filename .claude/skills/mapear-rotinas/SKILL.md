@@ -21,11 +21,12 @@ Fazer 3 perguntas, uma por vez:
 2. "Pra cada uma delas, qual o input típico? (ex: 'um link de notícia', 'um arquivo de planilha', 'um nome de cliente')"
 3. "E o que você espera de output? (ex: '5 slides em PNG', 'um email pronto pra enviar', 'um PDF resumindo')"
 
-### Passo 2 — Conferir catálogo
+### Passo 2 — Conferir skills existentes
 
-Ler `templates/skills/catalogo.md` pra ver se alguma das tarefas mencionadas já é coberta por uma skill nativa do Claude Code ou validada pelo MazyOS. Se sim, sugerir a skill existente em vez de criar uma nova:
+Listar skills em `.claude/skills/` do projeto atual e em `~/.claude/skills/` (globais).
+Se alguma das tarefas mencionadas já for coberta por uma skill existente, sugerir ela em vez de criar uma nova:
 
-> "A tarefa X já é resolvida pela skill `/<nome>` que vem nativa. Quer ativar ela em vez de criar uma nova?"
+> "A tarefa X já é resolvida pela skill `/<nome>` que existe. Quer usar ela em vez de criar uma nova?"
 
 ### Passo 3 — Proposta de skills
 

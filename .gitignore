@@ -35,3 +35,6 @@ _memoria/
 
 # Diagnósticos e contexto de reuniões — dados sensíveis de cliente, apenas local
 diagnóstico/
+
+# Especificações de features — dados de cliente, regras de negócio, nunca no repo público
+_especificacoes/
